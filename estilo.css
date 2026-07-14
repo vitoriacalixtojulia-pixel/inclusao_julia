@@ -1,0 +1,372 @@
+/* CSS - DESIGN, ANIMAÇÕES E RESPONSIVIDADE */
+
+/* Configurações fundamentais de reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    transition: background-color 0.4s ease, color 0.4s ease; /* Transições suaves ao trocar de tema */
+}
+
+/* Variáveis para controle rápido de cor no Tema Escuro (Padrão) */
+:root {
+    --bg-primary: #0a0a0c;
+    --bg-secondary: #121216;
+    --text-color: #ffffff;
+    --text-muted: #b0b0b5;
+    --spider-red: #e23636;
+    --spider-blue: #1d70b8;
+    --card-shadow: rgba(0, 0, 0, 0.7);
+    --hover-card-border: #e23636;
+}
+
+/* Modificações automáticas nas variáveis ao ativar o Tema Claro */
+body.light-theme {
+    --bg-primary: #f0f2f5;
+    --bg-secondary: #ffffff;
+    --text-color: #1c1e21;
+    --text-muted: #606770;
+    --spider-red: #cc1e1e;
+    --spider-blue: #0056b3;
+    --card-shadow: rgba(0, 0, 0, 0.15);
+    --hover-card-border: #cc1e1e;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-color);
+    overflow-x: hidden;
+}
+
+/* CABEÇALHO */
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 5%;
+    background-color: var(--bg-secondary);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    position: sticky; /* Cabeçalho sempre visível ao rolar a página */
+    top: 0;
+    z-index: 1000;
+    gap: 20px; /* Impede elementos de encostarem uns nos outros */
+}
+
+.logo-container { 
+    flex: 1; 
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    min-width: 120px;
+}
+
+.logo {
+    height: 55px;
+    max-width: 160px; /* Impede a logo de crescer demais e cobrir o título */
+    width: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 0 8px var(--spider-red)); /* Sombra brilhante vermelha na logo */
+    transition: transform 0.3s ease;
+}
+
+.logo:hover {
+    transform: scale(1.08) rotate(-3deg); /* Leve efeito de rotação na logo ao interagir */
+}
+
+.titulo-centralizado {
+    flex: 2;
+    text-align: center;
+    font-size: 2.3rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--spider-red);
+    text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.8), 0 0 10px rgba(226, 54, 54, 0.4);
+    font-weight: 900;
+    min-width: 250px;
+}
+
+.theme-toggle-container {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* Botão de alternância de tema */
+.theme-toggle-btn {
+    background: var(--spider-red);
+    border: none;
+    color: #fff;
+    font-size: 1.2rem;
+    padding: 10px 15px;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s ease, background-color 0.2s;
+}
+
+.theme-toggle-btn:hover {
+    transform: translateY(-2px);
+    background-color: var(--spider-blue);
+}
+
+/* SEÇÃO DO SLIDER */
+.slider-section {
+    padding: 20px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.slider-container {
+    position: relative;
+    width: 90%;
+    max-width: 1000px;
+    height: 480px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px var(--card-shadow);
+    border: 3px solid var(--spider-red);
+}
+
+.slider {
+    display: flex;
+    width: 800%; /* Largura para acomodar as 8 fotos (100% * 8) */
+    height: 100%;
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1); /* Transição suave de deslocamento */
+}
+
+.slide {
+    width: 12.5%; /* Cada slide ocupa exatamente 1/8 do espaço total */
+    height: 100%;
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Configurações básicas das setas */
+.seta {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(226, 54, 54, 0.85);
+    color: #ffffff;
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.3s ease, background-color 0.2s, transform 0.2s;
+    opacity: 0; /* Começa invisível */
+    pointer-events: none; /* Desativa interações físicas enquanto invisível */
+    z-index: 10;
+}
+
+.seta:hover {
+    background-color: var(--spider-blue);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.seta-esquerda { left: 20px; }
+.seta-direita { right: 20px; }
+
+/* Mostra as setas ao passar o mouse sobre o Slider Container */
+.slider-container:hover .seta {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Indicadores dos Slides */
+.indicadores {
+    display: flex;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.ponto {
+    width: 12px;
+    height: 12px;
+    background-color: var(--text-muted);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.ponto.ativo {
+    background-color: var(--spider-red);
+    transform: scale(1.2);
+    box-shadow: 0 0 8px var(--spider-red);
+}
+
+/* SEÇÃO DE CARDS (EFEITO DE ZOOM) */
+.cards-section {
+    width: 90%;
+    max-width: 1200px;
+    margin: 40px auto;
+}
+
+.secao-titulo {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 30px;
+    color: var(--spider-red);
+    text-transform: uppercase;
+}
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background-color: var(--bg-secondary);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 6px 15px var(--card-shadow);
+    border: 1px solid rgba(128, 128, 128, 0.1);
+    transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), border-color 0.3s;
+}
+
+/* Efeito Hover do Card (Elevação e ampliação suave) */
+.card:hover {
+    transform: translateY(-8px) scale(1.03); /* Dá um zoom estrutural no card */
+    border-color: var(--hover-card-border);
+    box-shadow: 0 12px 24px rgba(226, 54, 54, 0.2);
+}
+
+.card-img-container {
+    width: 100%;
+    height: 220px;
+    overflow: hidden; /* Garante que a imagem ampliada não transborde das bordas */
+}
+
+.card-img-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease; /* Efeito de Zoom na foto interna */
+}
+
+/* Efeito adicional de Zoom na imagem interna quando o mouse passa no card */
+.card:hover .card-img-container img {
+    transform: scale(1.15);
+}
+
+.card-content {
+    padding: 15px;
+}
+
+.card-content h3 {
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+    color: var(--spider-red);
+}
+
+.card-content p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+}
+
+/* RODAPÉ E REDES SOCIAIS */
+footer {
+    background-color: var(--bg-secondary);
+    padding: 30px 20px;
+    text-align: center;
+    border-top: 2px solid var(--spider-red);
+    margin-top: 50px;
+}
+
+.social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 15px;
+}
+
+.social-btn {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--bg-primary);
+    color: var(--text-color);
+    font-size: 1.2rem;
+    text-decoration: none;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s, background-color 0.3s, color 0.3s;
+}
+
+/* Efeito de rotação 3D e cores exclusivas para as mídias sociais */
+.social-btn.facebook:hover {
+    background-color: #1877f2;
+    color: white;
+    transform: rotate(360deg) scale(1.15);
+}
+
+.social-btn.instagram:hover {
+    background-color: #e1306c;
+    color: white;
+    transform: rotate(360deg) scale(1.15);
+}
+
+.social-btn.tiktok:hover {
+    background-color: #010101;
+    color: #00f2fe;
+    text-shadow: 1px 1px 0px #fe0979; /* Glitch de neon icônico no hover do TikTok */
+    transform: rotate(360deg) scale(1.15);
+}
+
+.copyright {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* BOTÃO FLUTUANTE DO WHATSAPP */
+.whatsapp-btn {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 60px;
+    height: 60px;
+    background-color: #25d366;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    z-index: 999;
+    text-decoration: none;
+    transition: transform 0.3s, background-color 0.3s;
+}
+
+.whatsapp-btn:hover {
+    background-color: #128c7e;
+    transform: scale(1.12);
+}
+
+/* RESPONSIVIDADE EM TELAS MENORES (MOBILE) */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .titulo-centralizado {
+        font-size: 1.8rem;
+    }
+    .slider-container {
+        height: 300px;
+    }
+}

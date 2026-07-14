@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Homem-Aranha - Landing Page</title>
+    <link rel="stylesheet" href="estilo.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dark-theme">
+
+    <header>
+        <div class="logo-container">
+            <img class="logo" src="imagem/logo.png" alt="Logo Homem-Aranha" onerror="this.style.display='none'; this.after('SPIDER-MAN')">
+        </div>
+        <h1 class="titulo-centralizado">Homem-Aranha</h1>
+        <div class="theme-toggle-container">
+            <button id="theme-toggle-btn" class="theme-toggle-btn" aria-label="Alterar tema">
+                <i class="fas fa-sun"></i>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="slider-section">
+            <div class="slider-container" id="sliderContainer">
+                <button class="seta seta-esquerda" id="btnPrev" aria-label="Slide anterior">&#10094;</button>
+                <button class="seta seta-direita" id="btnNext" aria-label="Próximo slide">&#10095;</button>
+
+                <div class="slider" id="slider">
+                    <div class="slide"><img src="./imagem/imagem 1.webp" alt="Homem-Aranha Slide 1"></div>
+                    <div class="slide"><img src="./imagem/imagem 2.webp" alt="Homem-Aranha Slide 2"></div>
+                    <div class="slide"><img src="./imagem/imagepm 3.web" alt="Homem-Aranha Slide 3"></div>
+                    <div class="slide"><img src="./imagem/imagem 4.jpg" alt="Homem-Aranha Slide 4"></div>
+                    <div class="slide"><img src="./imagem/imagem 5.jpg" alt="Homem-Aranha Slide 5"></div>
+                    <div class="slide"><img src="./imagem/imagem 6.webp" alt="Homem-Aranha Slide 6"></div>
+                    <div class="slide"><img src="./imagem/imagem 7.jpg" alt="Homem-Aranha Slide 7"></div>
+                    <div class="slide"><img src="./imagem/imagem 8.jpg" alt="Homem-Aranha Slide 8"></div>
+                </div>
+            </div>
+
+            <div class="indicadores" id="indicadores">
+                <span class="ponto ativo" data-index="0"></span>
+                <span class="ponto" data-index="1"></span>
+                <span class="ponto" data-index="2"></span>
+                <span class="ponto" data-index="3"></span>
+                <span class="ponto" data-index="4"></span>
+                <span class="ponto" data-index="5"></span>
+                <span class="ponto" data-index="6"></span>
+                <span class="ponto" data-index="7"></span>
+            </div>
+        </section>
+
+        <section class="cards-section">
+            <h2 class="secao-titulo">Versões do Herói</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-img-container">
+                        <img src="imagem/1.jpg" alt="Peter Parker">
+                    </div>
+                    <div class="card-content">
+                        <h3>Peter Parker</h3>
+                        <p>O amigão da vizinhança original que deu início a todo o legado aracnídeo.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img-container">
+                        <img src="imagem/2.jpg" alt="Miles Morales">
+                    </div>
+                    <div class="card-content">
+                        <h3>Miles Morales</h3>
+                        <p>Defensor do Brooklyn com habilidades incríveis de camuflagem e bio-eletricidade.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img-container">
+                        <img src="imagem/3.jpg" alt="Gwen Stacy">
+                    </div>
+                    <div class="card-content">
+                        <h3>Gwen Stacy</h3>
+                        <p>A ágil e estilosa heroína de outra dimensão conhecida como Spider-Gwen.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img-container">
+                        <img src="imagem/4.jpg" alt="Miguel O'Hara">
+                    </div>
+                    <div class="card-content">
+                        <h3>Miguel O'Hara</h3>
+                        <p>O temido líder da Sociedade Aranha vindo diretamente do ano de 2099.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img-container">
+                        <img src="imagem/5.jpg" alt="Spider-Punk">
+                    </div>
+                    <div class="card-content">
+                        <h3>Hobie Brown</h3>
+                        <p>Muito rock n' roll, atitude rebelde e um visual punk incomparável.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img-container">
+                        <img src="imagem/6.jpg" alt="Homem-Aranha Noir">
+                    </div>
+                    <div class="card-content">
+                        <h3>Homem-Aranha Noir</h3>
+                        <p>Vindo dos anos 30, resolvendo mistérios em preto e branco com muita classe.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img-container">
+                        <img src="imagem/7.jpg" alt="Peni Parker">
+                    </div>
+                    <div class="card-content">
+                        <h3>Peni Parker</h3>
+                        <p>A piloto de robô de combate de inspiração anime que trabalha em par com sua aranha.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img-container">
+                        <img src="imagem/8.jpg" alt="Porco-Aranha">
+                    </div>
+                    <div class="card-content">
+                        <h3>Porco-Aranha</h3>
+                        <p>A carismática versão em desenho animado que traz humor ao Aranhaverso.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="social-icons">
+                <a href="https://facebook.com" target="_blank" class="social-btn facebook" aria-label="Facebook">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="https://instagram.com" target="_blank" class="social-btn instagram" aria-label="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://tiktok.com" target="_blank" class="social-btn tiktok" aria-label="TikTok">
+                    <i class="fab fa-tiktok"></i>
+                </a>
+            </div>
+            <p class="copyright">&copy; 2026 Spider-Man Fan Page. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/5500000000000?text=Olá!" class="whatsapp-btn" target="_blank" aria-label="WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <div vw class="enabled">
+        <div vw-access-button class="active"></div>
+        <div vw-plugin-wrapper>
+            <div class="vw-plugin-top-wrapper"></div>
+        </div>
+    </div>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>
+        new window.VLibras.Widget('https://vlibras.gov.br/app');
+    </script>
+
+    <script src="scripty.js"></script>
+</body>
+</html>
